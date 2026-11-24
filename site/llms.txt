@@ -1,0 +1,30 @@
+# BetterWebWork
+
+> BetterWebWork is a free, open-source browser extension for Firefox, Chrome and Edge that makes WeBWorK math homework pages easier to read and, when WeBWorK marks an answer incorrect, explains if WeBWorK read what the student typed differently from what they meant (for example, `e^-2x` is read as `(e^-2)·x`). It doesn't change grading, doesn't solve problems or show answers, and collects no data.
+
+Key facts:
+
+- Price: free, no ads, no account. MIT license.
+- Browsers: desktop Firefox 128+, Chrome 111+, Microsoft Edge (installs from the Chrome Web Store). Not available for Safari or phones.
+- Works on: any WeBWorK page whose address contains `/webwork2/`. Built against WeBWorK 2.18, also reads 2.19.
+- Features: problem centered at a readable width with the rest of the set in a strip above it; dark mode that follows the computer or a schedule, plus other themes; due dates in words ("Thu 11:59 PM, in 4 days"); typed answers kept across refreshes until submitted; a second press required to submit on the last attempt; keyboard shortcuts (`[` and `]` move between problems, `Ctrl+Enter` previews, `Ctrl+Shift+Enter` submits); plain-language notes on answers WeBWorK marked incorrect.
+- Grading: answers go to WeBWorK exactly as they would without the extension.
+- Privacy: no server, no analytics; everything it keeps stays in the browser.
+- Independent project, not affiliated with WeBWorK, the MAA or any school.
+
+## Install
+
+- [Firefox (addons.mozilla.org)]({{firefox}})
+- [Chrome and Edge (Chrome Web Store)]({{chrome}})
+
+## Pages
+
+- [Home]({{site}}): what the extension does, with a live demo of its notes on wrong answers
+- [How to type answers in WeBWorK]({{site}}answers/): syntax cheat sheet for exponents, roots, e, logs, pi, infinity, intervals, points and vectors; why right answers get marked wrong; what WeBWorK's error messages mean
+- [Questions about BetterWebWork]({{site}}faq/): grading, honesty, privacy, browsers, schools, dark mode and shortcuts
+- [Sample homework]({{site}}demo/webwork2/math4a-01-f26-blee/Week_1/3/): a WeBWorK problem with the extension running, no install needed
+
+## Optional
+
+- [Source code on GitHub](https://github.com/imanimal/betterwebwork)
+- [Privacy policy](https://github.com/imanimal/betterwebwork/blob/main/PRIVACY.md)

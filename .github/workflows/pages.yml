@@ -4,7 +4,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ["site/**", "src/**", "tests/fixtures/**", "fonts/**", "icons/**", "store/screenshots/**", "store/promo/**", "manifest.json", "tools/site.py", ".github/workflows/pages.yml"]
+    paths: ["site/**", "src/**", "tests/fixtures/**", "fonts/**", "icons/**", "store/screenshots/**", "store/promo/**", "manifest.json", "tools/site.py", "tools/indexnow.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,3 +32,12 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  # Tells Bing and the other IndexNow engines the pages changed (tools/indexnow.py). A failure here leaves the
+  # deploy as it is: the pages still get crawled, just later.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 tools/indexnow.py

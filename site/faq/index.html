@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-bw-on data-bw-look="standard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetterWebWork FAQ: WeBWorK dark mode, grading, privacy and more</title>
+<meta name="description" content="Questions about BetterWebWork, the free WeBWorK extension: whether it changes grading or gives answers, if it works at your school, privacy, dark mode, shortcuts and why WeBWorK marks right answers wrong.">
+<link rel="canonical" href="{{site}}faq/">
+<meta name="theme-color" content="#f1eee7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BetterWebWork">
+<meta property="og:title" content="BetterWebWork: questions and answers">
+<meta property="og:description" content="What the free WeBWorK extension does and doesn't do: grading, privacy, dark mode, browsers and schools.">
+<meta property="og:url" content="{{site}}faq/">
+<meta property="og:image" content="{{site}}img/social.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon-32.png" sizes="32x32">
+<link rel="icon" href="../img/icon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="../img/icon-128.png">
+<link rel="preload" href="../fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../lib/themes.js"></script>
+<script src="../boot.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "BetterWebWork", "item": "{{site}}" },
+    { "@type": "ListItem", "position": 2, "name": "Questions", "item": "{{site}}faq/" }
+  ]
+}
+</script>
+{{faq}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <a class="brand" href="../"><img src="../img/icon-32.png" alt="" width="28" height="28">BetterWebWork</a>
+  <ol class="crumbs" aria-label="You are here">
+    <li><a href="../">Home</a></li>
+    <li><a href="./">Questions</a></li>
+    <li aria-current="page" id="crumb">Problem 1</li>
+  </ol>
+  <div class="end">
+    <a class="ghlink" href="../#install" data-get data-firefox="{{firefox}}" data-chrome="{{chrome}}"><span>Install</span></a>
+    <a class="ghlink" href="https://github.com/imanimal/betterwebwork">GitHub</a>
+    <label class="switch" title="Turn BetterWebWork off to see this page as WeBWorK would draw it"><input type="checkbox" id="onoff" checked><span>On</span></label>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="strip" aria-label="Sections on this page">
+    <h2>Questions</h2>
+    <ol>
+      <li><a href="#about"><span class="mark" data-mark></span><span><span class="n">Problem 1</span> <small class="long">What it is</small></span></a></li>
+      <li><a href="#grading"><span class="mark" data-mark></span><span><span class="n">Problem 2</span> <small class="long">Grading and honesty</small></span></a></li>
+      <li><a href="#privacy"><span class="mark" data-mark></span><span><span class="n">Problem 3</span> <small class="long">Privacy</small></span></a></li>
+      <li><a href="#using"><span class="mark" data-mark></span><span><span class="n">Problem 4</span> <small class="long">Using it</small></span></a></li>
+      <li><a href="#wrong"><span class="mark" data-mark></span><span><span class="n">Problem 5</span> <small class="long">Answers marked wrong</small></span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="prose">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow"><b>Questions</b> <span>BetterWebWork {{version}}</span></p>
+      <h1 id="title">Questions about BetterWebWork</h1>
+      <p class="lede">BetterWebWork is a free browser extension that makes WeBWorK homework pages easier to read and explains when WeBWorK read an answer differently from what you meant. Here's what it does, what it doesn't, and how it handles your data.</p>
+    </section>
+
+    <section class="problem" id="about" aria-labelledby="about-h" data-problem>
+      <p class="eyebrow"><b>Problem 1</b></p>
+      <h2 id="about-h">What it is</h2>
+      <h3 data-q>What is BetterWebWork?</h3>
+      <p>BetterWebWork is a free, open-source browser extension for students who do math homework in WeBWorK. It redraws the WeBWorK page you already have: the problem sits centered at a readable width, the rest of the set is a strip above it, due dates read like "Thu 11:59 PM, in 4 days", and there's a dark mode. When WeBWorK marks an answer incorrect, it adds a short note if WeBWorK read what you typed differently from what you meant.</p>
+      <h3 data-q>Is BetterWebWork free?</h3>
+      <p>Yes. It's free, has no ads and no account, and the code is on GitHub under the MIT license.</p>
+      <h3 data-q>Does BetterWebWork work with my school's WeBWorK?</h3>
+      <p>It runs on any WeBWorK page whose address contains <code>/webwork2/</code>, which is how WeBWorK is set up at most schools. It was built against WeBWorK 2.18 and also reads 2.19. If your course opens WeBWorK inside Canvas or another learning system, it works as long as the WeBWorK page's own address has <code>/webwork2/</code> in it.</p>
+      <h3 data-q>Which browsers does BetterWebWork work in?</h3>
+      <p>Desktop Firefox 128 or newer, Chrome 111 or newer, and Microsoft Edge, which installs it from the Chrome Web Store. It isn't available for Safari or for phones.</p>
+      <h3 data-q>Is BetterWebWork made by WeBWorK or my school?</h3>
+      <p>No. It's an independent project, not affiliated with WeBWorK, the MAA or any school.</p>
+    </section>
+
+    <section class="problem" id="grading" aria-labelledby="grading-h" data-problem>
+      <p class="eyebrow"><b>Problem 2</b></p>
+      <h2 id="grading-h">Grading and honesty</h2>
+      <h3 data-q>Does BetterWebWork change how WeBWorK grades my answers?</h3>
+      <p>No. Your answers go to WeBWorK exactly as they would without the extension, and WeBWorK grades them the same way. BetterWebWork only changes how the page looks and adds notes after WeBWorK has already graded an answer.</p>
+      <h3 data-q>Does BetterWebWork give me the answers? Is it cheating?</h3>
+      <p>It doesn't solve problems or show answers. Its notes only point out how WeBWorK read what you typed, for example that <code>e^-2x</code> is read as <code>(e^-2)·x</code>, the same thing pressing Preview My Answers would show you. It's a reading aid, not a solver. If your course has rules about browser extensions, those rules apply.</p>
+      <h3 data-q>Can my instructor tell I'm using BetterWebWork?</h3>
+      <p>It adds nothing to what you submit and sends nothing anywhere, so your submissions look the same as anyone else's. The one difference the server could see is that, on a problem page, your browser loads the next problem in the background so it opens quickly. That's the same page you'd get by clicking, from the same server.</p>
+      <h3 data-q>What happens on my last attempt?</h3>
+      <p>On a problem's last attempt, Submit asks for a second press before it counts, so a stray click doesn't use it up.</p>
+    </section>
+
+    <section class="problem" id="privacy" aria-labelledby="privacy-h" data-problem>
+      <p class="eyebrow"><b>Problem 3</b></p>
+      <h2 id="privacy-h">Privacy</h2>
+      <h3 data-q>Does BetterWebWork collect my data?</h3>
+      <p>No. It has no server, no analytics and no account, and it doesn't send anything about you or your work anywhere. It only runs on pages whose address contains <code>/webwork2/</code>.</p>
+      <h3 data-q>What does BetterWebWork store?</h3>
+      <p>Everything stays in your browser: your settings and themes, a log of the answers you checked on each problem (which you can turn off or clear), and answers you've typed but not submitted, so a refresh doesn't lose them. Removing the extension deletes its storage. The <a href="https://github.com/imanimal/betterwebwork/blob/main/PRIVACY.md">privacy policy</a> has the details.</p>
+      <h3 data-q>What permissions does BetterWebWork need?</h3>
+      <p>Two: storage, for your settings, and access to pages whose address contains <code>/webwork2/</code>, to restyle them. WeBWorK runs at each school's own address, so the extension can't list the sites ahead of time. It runs on no other pages.</p>
+    </section>
+
+    <section class="problem" id="using" aria-labelledby="using-h" data-problem>
+      <p class="eyebrow"><b>Problem 4</b></p>
+      <h2 id="using-h">Using it</h2>
+      <h3 data-q>How do I get dark mode in WeBWorK?</h3>
+      <p>Install BetterWebWork. WeBWorK goes dark when your computer does, or on a schedule you set. It also has a few other themes, and you can adjust any of their colors or import your own. Graphs get a light panel on dark themes so their lines stay visible.</p>
+      <h3 data-q>How do I turn BetterWebWork off for one site?</h3>
+      <p>Click the BetterWebWork button in your browser's toolbar (or press <code>Alt+Shift+W</code>) and switch it off for that site. The page goes back to WeBWorK's own look.</p>
+      <h3 data-q>What keyboard shortcuts does BetterWebWork add to WeBWorK?</h3>
+      <p><code>[</code> and <code>]</code> move between problems, <code>Ctrl+Enter</code> previews your answers, <code>Ctrl+Shift+Enter</code> submits, and <code>?</code> lists the rest. <code>Alt+Shift+W</code> opens the extension's menu.</p>
+      <h3 data-q>Will I lose what I typed in WeBWorK if I refresh the page?</h3>
+      <p>Not with BetterWebWork. Answers you've typed and not submitted are kept in your browser, so a refresh or a trip to another problem doesn't lose them. They're kept until you submit, for up to 60 days.</p>
+    </section>
+
+    <section class="problem" id="wrong" aria-labelledby="wrong-h" data-problem>
+      <p class="eyebrow"><b>Problem 5</b></p>
+      <h2 id="wrong-h">Answers marked wrong</h2>
+      <h3 data-q>Why does WeBWorK mark my answer wrong when it's right?</h3>
+      <p>Usually because of how it was typed. WeBWorK reads answers as text, so <code>e^-2x</code> means <code>(e^-2)·x</code>, <code>x^1/2</code> means <code>(x^1)/2</code>, and <code>sin x</code> without parentheses may not be read as sine of x. Rounding too early, like <code>0.33</code> for 1/3, is another common cause. Press Preview My Answers to see how WeBWorK read your answer before you submit.</p>
+      <p>The <a href="../answers/">guide to typing answers in WeBWorK</a> covers each kind of answer and what WeBWorK's error messages mean.</p>
+      <h3 data-q>What does BetterWebWork tell me when an answer is marked wrong?</h3>
+      <p>After you check or submit, it puts a short note under a wrong answer when the cause is certain: a power that needs parentheses, a function missing its parentheses, a comma in a number, a symbol pasted from somewhere else. The notes are labeled as BetterWebWork's so you don't mistake them for WeBWorK's, and they stay quiet when there's nothing certain to say. You can <a href="../#try">try a wrong answer</a> on the home page to see one.</p>
+    </section>
+
+    <section class="card" aria-labelledby="cta-h">
+      <h2 id="cta-h">Try it on your homework</h2>
+      <p>BetterWebWork is free for Firefox, Chrome and Edge. Once it's installed, open a WeBWorK problem and it's already on.</p>
+      <div class="keys"><a class="btn" href="../#install" data-get data-firefox="{{firefox}}" data-chrome="{{chrome}}"><i data-ic="download"></i><span data-label>Add it to your browser</span></a><a class="btn quiet" href="../demo/webwork2/math4a-01-f26-blee/Week_1/3/">Try a sample homework</a><span class="muted" data-also hidden></span></div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <p>BetterWebWork {{version}}, MIT license</p>
+  <p><a href="../">Home</a></p>
+  <p><a href="../answers/">How to type answers in WeBWorK</a></p>
+  <p><a href="https://github.com/imanimal/betterwebwork">Source on GitHub</a></p>
+  <p><a href="https://github.com/imanimal/betterwebwork/blob/main/PRIVACY.md">Privacy</a></p>
+  <p class="fine">BetterWebWork is an independent project. It isn't affiliated with WeBWorK, the MAA or any school.</p>
+</footer>
+
+<p class="offnote" role="status">This is the page without BetterWebWork. <button type="button" class="btn" id="backon">Turn it back on</button></p>
+<p class="toast" id="toast" role="status"></p>
+
+<script src="../lib/icons.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

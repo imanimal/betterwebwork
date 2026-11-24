@@ -5,11 +5,14 @@
 
 The page runs the extension's own code: src/lib/themes.js, icons.js and advice.js are copied in as they are, so the
 "Try a wrong answer" notes and the theme strip are always the extension's. The fonts, icons and two store
-screenshots come along too. Pages use {{site}} (the address, ending in /), {{version}} (manifest.json's) and
-{{date}}. Until both store links below are filled in, the store buttons come out and the load-it-yourself steps
+screenshots come along too. Pages use {{site}} (the address, ending in /), {{version}} (manifest.json's),
+{{date}} and {{faq}}: FAQPage structured data built from the page's own questions, each an <h3 data-q> (its text, or
+the data-q value when it has one, is the question) followed by the <p>s that answer it, so the data can't drift from
+the page. Until both store links below are filled in, the store buttons come out and the load-it-yourself steps
 (marked data-until-stores) stay; once both are, it's the other way around."""
 import argparse
 import datetime
+import html
 import json
 import os
 import re
@@ -51,9 +54,30 @@ def strip(html, attr):
     return re.sub(rf'<(\w+)\b[^>]*\b{attr}\b[^>]*>.*?</\1>\s*', "", html, flags=re.S)
 
 
+def plain(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def faq(text):
+    """The FAQPage JSON-LD for the page's <h3 data-q> questions and the <p>s after each."""
+    items = []
+    for attrs, head, body in re.findall(r'<h3\b([^>]*\bdata-q\b[^>]*)>(.*?)</h3>\s*((?:<p\b[^>]*>.*?</p>\s*)+)', text, re.S):
+        q = re.search(r'\bdata-q="([^"]*)"', attrs)
+        question = plain(q.group(1) if q and q.group(1) else head)
+        answer = " ".join(plain(p) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", body, re.S))
+        items.append({"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}})
+    if len(items) != text.count("data-q"):
+        raise SystemExit(f"{text.count('data-q')} data-q headings but {len(items)} have a <p> answer right after")
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items}
+    # </ can't end the script early: JSON allows the slash escaped
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</script>"
+
+
 def fill(text, values, live):
     for k, v in values.items():
         text = text.replace("{{" + k + "}}", v)
+    if "{{faq}}" in text:
+        text = text.replace("{{faq}}", faq(text))
     left = re.findall(r"\{\{\w+\}\}", text)
     if left:
         raise SystemExit(f"Unfilled {sorted(set(left))}")
