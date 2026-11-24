@@ -1,16 +1,21 @@
 # BetterWebWork
 
-> BetterWebWork is a free, open-source browser extension for Firefox, Chrome and Edge that makes WeBWorK math homework pages easier to read and, when WeBWorK marks an answer incorrect, explains if WeBWorK read what the student typed differently from what they meant (for example, `e^-2x` is read as `(e^-2)·x`). It doesn't change grading, doesn't solve problems or show answers, and collects no data.
+> BetterWebWork is a free, open-source browser extension for Firefox, Chrome and Edge that makes WeBWorK math homework pages easier to read. When WeBWorK marks an answer incorrect, BetterWebWork says if WeBWorK read what the student typed differently from what they meant, for example `e^-2x` read as `(e^-2)·x`. It doesn't change grading or show answers, and it collects no data.
 
-Key facts:
+Facts:
 
-- Price: free, no ads, no account. MIT license.
-- Browsers: desktop Firefox 128+, Chrome 111+, Microsoft Edge (installs from the Chrome Web Store). Not available for Safari or phones.
-- Works on: any WeBWorK page whose address contains `/webwork2/`. Built against WeBWorK 2.18, also reads 2.19.
-- Features: problem centered at a readable width with the rest of the set in a strip above it; dark mode that follows the computer or a schedule, plus other themes; due dates in words ("Thu 11:59 PM, in 4 days"); typed answers kept across refreshes until submitted; a second press required to submit on the last attempt; keyboard shortcuts (`[` and `]` move between problems, `Ctrl+Enter` previews, `Ctrl+Shift+Enter` submits); plain-language notes on answers WeBWorK marked incorrect.
-- Grading: answers go to WeBWorK exactly as they would without the extension.
-- Privacy: no server, no analytics; everything it keeps stays in the browser.
-- Independent project, not affiliated with WeBWorK, the MAA or any school.
+- Free, with no ads and no account. The code is under the MIT license.
+- Runs in desktop Firefox 128 or newer, Chrome 111 or newer, and Microsoft Edge (from the Chrome Web Store). Not available for Safari or phones.
+- Works on any WeBWorK page whose address contains `/webwork2/`. Built against WeBWorK 2.18, and also reads 2.19.
+- Centers the problem at a readable width, with the rest of the set in a strip above it.
+- Dark mode follows the computer or a schedule. There are other themes too.
+- Due dates read like "Thu 11:59 PM, in 4 days".
+- Typed answers are kept across refreshes until they're submitted.
+- Submit on the last attempt needs a second press.
+- Shortcuts: `[` and `]` move between problems, `Ctrl+Enter` previews, `Ctrl+Shift+Enter` submits.
+- Answers go to WeBWorK exactly as they would without BetterWebWork.
+- No server and no analytics. Everything BetterWebWork keeps stays in the browser.
+- Independent project. It isn't affiliated with WeBWorK, the MAA or any school.
 
 ## Install
 
@@ -19,10 +24,10 @@ Key facts:
 
 ## Pages
 
-- [Home]({{site}}): what the extension does, with a live demo of its notes on wrong answers
-- [How to type answers in WeBWorK]({{site}}answers/): syntax cheat sheet for exponents, roots, e, logs, pi, infinity, intervals, points and vectors; why right answers get marked wrong; what WeBWorK's error messages mean
+- [Home]({{site}}): what BetterWebWork does, with a live demo of the notes it puts under wrong answers
+- [How to type answers in WeBWorK]({{site}}answers/): a syntax cheat sheet (exponents, roots, e, logs, pi, infinity, intervals, points and vectors), why right answers get marked wrong, and what WeBWorK's error messages mean
 - [Questions about BetterWebWork]({{site}}faq/): grading, honesty, privacy, browsers, schools, dark mode and shortcuts
-- [Sample homework]({{site}}demo/webwork2/math4a-01-f26-blee/Week_1/3/): a WeBWorK problem with the extension running, no install needed
+- [Sample homework]({{site}}demo/webwork2/math4a-01-f26-blee/Week_1/3/): a WeBWorK problem with BetterWebWork running, with nothing to install
 
 ## Optional
 
